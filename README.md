@@ -4,6 +4,18 @@ A modern, responsive task management dashboard built with **HTML, CSS, and Vanil
 
 NEXUS helps users organize daily tasks, track their progress, and manage priorities through a clean and intuitive interface.
 
+## Live Demo
+
+https://no2339.github.io/nexus-smart-task-manager/
+
+## Screenshots
+
+![Light mode](screenshots/light.png)
+
+![Dark mode](screenshots/dark.png)
+
+![Mobile view](screenshots/mobile.png)
+
 ## Features
 
 - Add, edit, and delete tasks.
@@ -73,3 +85,11 @@ GitHub: [@No2339](https://github.com/No2339)
 ---
 
 *Built with passion and JavaScript.*
+## Live Demo
+
+https://no2339.github.io/nexus-smart-task-manager/
+
+## Screenshots
+
+![Light mode](screenshots/light.png)
+
