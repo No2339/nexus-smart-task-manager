@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <span>NEXUS</span>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tasks" class="nav-link">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>My Tasks</span>
+                </a>
+                <a href="#tasks" class="nav-link">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>Calendar</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">N</div>
+                    <div>
+                        <h4>My Workspace</h4>
+                        <span>Personal Account</span>
+                    </div>
+                    <i class="fa-solid fa-ellipsis"></i>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">WORKSPACE / OVERVIEW</span>
+                    <h1>Dashboard</h1>
+                    <p>Manage your work. Stay focused. Get things done.</p>
+                </div>
+
+                <div class="top-actions">
+                    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+                        <i class="fa-regular fa-moon"></i>
+                    </button>
+                    <div class="user-avatar">N</div>
+                </div>
+            </header>
+
+            <section class="welcome-banner">
+                <div class="welcome-text">
+                    <span class="welcome-tag">YOUR PRODUCTIVITY SPACE</span>
+                    <h2>Make today count<span>.</span></h2>
+                    <p>Small steps every day lead to big results.</p>
+                </div>
+                <div class="banner-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Tasks</span>
+                        <div class="stat-icon purple"><i class="fa-solid fa-layer-group"></i></div>
+                    </div>
+                    <h2 id="totalTasks">0</h2>
+                    <span class="stat-caption">All your tasks</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Completed</span>
+                        <div class="stat-icon green"><i class="fa-solid fa-check"></i></div>
+                    </div>
+                    <h2 id="completedTasks">0</h2>
+                    <span class="stat-caption">Successfully finished</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pending</span>
+                        <div class="stat-icon orange"><i class="fa-solid fa-clock"></i></div>
+                    </div>
+                    <h2 id="pendingTasks">0</h2>
+                    <span class="stat-caption">Waiting for you</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Progress</span>
+                        <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
+                    </div>
+                    <h2 id="progressValue">0%</h2>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="tasks-section" id="tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">STAY ORGANIZED</span>
+                        <h2>My Tasks</h2>
+                    </div>
+                    <span class="task-count" id="taskCount">0 Tasks</span>
+                </div>
+
+                <div class="task-toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Search your tasks...">
+                    </div>
+
+                    <select id="filterSelect" class="filter-select">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <form class="task-form" id="taskForm">
+
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-pen"></i>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What needs to be done?"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <select id="priorityInput" class="priority-select">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+
+                    <input type="date" id="dateInput" class="date-input">
+
+                    <button type="submit" class="add-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Add Task
+                    </button>
+
+                </form>
+
+                <div class="task-list" id="taskList">
+
+<div class="empty-state" id="emptyState">
+    <div class="empty-icon">
+        <i class="fa-solid fa-clipboard-check" id="emptyIcon"></i>
+    </div>
+
+    <h3 id="emptyTitle">Your workspace is clear</h3>
+
+    <p id="emptyMessage">
+        Add your first task and start making progress.
+    </p>
+</div>
+
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 NEXUS Workspace</span>
+                <span>Built for better productivity <i class="fa-solid fa-heart"></i></span>
+            </footer>
+
+        </main>
+    </div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+</body>
+</html>
