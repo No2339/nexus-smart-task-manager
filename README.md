@@ -85,11 +85,3 @@ GitHub: [@No2339](https://github.com/No2339)
 ---
 
 *Built with passion and JavaScript.*
-## Live Demo
-
-https://no2339.github.io/nexus-smart-task-manager/
-
-## Screenshots
-
-![Light mode](screenshots/light.png)
-
